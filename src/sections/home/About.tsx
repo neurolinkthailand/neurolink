@@ -91,6 +91,68 @@ function AnimatedAccentLine() {
   );
 }
 
+function AnimatedReasons() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const items = container.querySelectorAll<HTMLElement>("[data-reason]");
+
+    if (
+      window.matchMedia("(min-width: 1024px)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      items.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 },
+    );
+
+    items.forEach((item) => observer.observe(item));
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={containerRef} className="mt-8 border-t border-[#D7E4DC]">
+      {reasons.map((item) => (
+        <div
+          key={item.number}
+          data-reason
+          className="about-reason grid grid-cols-[36px_minmax(0,1fr)] gap-4 border-b border-[#D7E4DC] py-5 sm:gap-5 lg:py-6"
+        >
+          <span className="pt-1 text-caption font-semibold text-[#398366]">
+            {item.number}
+          </span>
+
+          <div>
+            <h3 className="text-h4 font-semibold leading-snug text-[#0B3328]">
+              {item.title}
+            </h3>
+
+            <p className="mt-2 text-body leading-[1.7] text-[#405B51] lg:leading-[1.8] lg:text-[#506960]">
+              {item.description}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function ConsultationImage() {
   const imageRef = useRef<HTMLDivElement>(null);
 
@@ -159,26 +221,21 @@ export default function About() {
         className="pointer-events-none absolute inset-0 -z-20 overflow-hidden"
       >
         <div className="about-spotlight-mint absolute -left-[260px] -top-[240px] h-[520px] w-[520px] rounded-full bg-[#8BD6B8]/35 blur-[110px] lg:-left-[280px] lg:-top-[220px] lg:h-[650px] lg:w-[650px]" />
-
         <div className="about-spotlight-blue absolute -right-[280px] top-[30%] h-[520px] w-[520px] rounded-full bg-[#9CCFE8]/30 blur-[110px] lg:-right-[300px] lg:top-[15%] lg:h-[680px] lg:w-[680px]" />
-
         <div className="absolute bottom-[-280px] left-[25%] hidden h-[460px] w-[650px] rounded-full bg-[#B5E4D0]/25 blur-[120px] lg:block" />
       </div>
 
       {/* Main Content */}
       <div className="relative z-10 mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-2 lg:items-start lg:gap-12">
-        {/* About Neurolink */}
         <div>
           <div className="relative">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-x-3 -inset-y-5 -z-10 rounded-[24px] bg-white/60 sm:-inset-x-5 lg:rounded-[28px] lg:bg-white/55"
             />
-
             <p className="text-sm font-semibold tracking-[0.14em] text-[#398366]">
               ABOUT NEUROLINK
             </p>
-
             <h2 className="mt-5 max-w-[560px] text-[32px] font-bold leading-[1.2] tracking-[-0.025em] text-[#0B3328] sm:text-[36px] lg:text-[42px]">
               Connecting Technology
               <br className="hidden lg:block" /> with Better Health
@@ -191,7 +248,6 @@ export default function About() {
               ไม่ควรเป็นเพียงนวัตกรรมที่ซับซ้อน
               แต่ควรช่วยให้ผู้คนสามารถเข้าใจและดูแลสุขภาพของตนเองได้ดีขึ้น
             </p>
-
             <p className="mt-5 max-w-[530px] text-base leading-[1.7] text-[#405B51] lg:leading-[1.8] lg:text-[#506960]">
               เราจึงมุ่งค้นหาและนำเสนอโซลูชันที่เชื่อมโยงระหว่าง Technology,
               Medical Knowledge และ Quality of Life
@@ -203,56 +259,30 @@ export default function About() {
             </div>
           </div>
 
-          {/* Consultation Image */}
           <ConsultationImage />
         </div>
 
-        {/* Why Neurolink */}
         <div className="relative">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-x-3 -inset-y-5 -z-10 rounded-[24px] bg-white/45 sm:-inset-x-5 lg:rounded-[28px] lg:bg-white/50"
           />
-
-          <p className="text-sm font-semibold tracking-[0.14em] text-[#398366]">
+          <p className="text-caption font-semibold tracking-[0.14em] text-[#398366]">
             OUR APPROACH
           </p>
-
-          <h2 className="mt-5 text-[28px] font-bold leading-tight text-[#0B3328] lg:text-[36px]">
+          <h2 className="mt-5 text-h2 font-bold leading-tight text-[#0B3328] lg:text-h1">
             Why Neurolink
           </h2>
-
-          <p className="mt-4 max-w-[560px] text-base leading-[1.7] text-[#405B51] lg:mt-5 lg:leading-[1.8] lg:text-[#506960]">
+          <p className="mt-4 max-w-[560px] text-body leading-[1.7] text-[#405B51] lg:mt-5 lg:leading-[1.8] lg:text-[#506960]">
             เราเชื่อว่าโซลูชันด้านสุขภาพที่ดีต้องผสานเทคโนโลยีที่มีประสิทธิภาพ
             ความน่าเชื่อถือ และการใช้งานที่ตอบโจทย์ผู้ใช้จริง
           </p>
-
-          <div className="mt-8 border-t border-[#D7E4DC]">
-            {reasons.map((item) => (
-              <div
-                key={item.number}
-                className="grid grid-cols-[36px_minmax(0,1fr)] gap-4 border-b border-[#D7E4DC] py-5 sm:gap-5 lg:py-6"
-              >
-                <span className="pt-1 text-sm font-semibold text-[#398366]">
-                  {item.number}
-                </span>
-
-                <div>
-                  <h3 className="text-[20px] font-semibold leading-snug text-[#0B3328]">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-2 text-base leading-[1.7] text-[#405B51] lg:leading-[1.8] lg:text-[#506960]">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <AnimatedReasons />
         </div>
       </div>
 
       <style>{`
+      
         /* Accent Line */
         .about-line-reveal {
           transform: scaleX(0);
@@ -267,7 +297,7 @@ export default function About() {
           opacity: 1;
         }
 
-        /* Soft Image Reveal */
+        /* Image Reveal */
         .about-image-reveal {
           opacity: 0;
           transition: opacity 1200ms ease-in-out;
@@ -275,11 +305,6 @@ export default function About() {
 
         .about-image-reveal.is-visible {
           opacity: 1;
-        }
-
-        .about-image-inner {
-          transform: none;
-          transition: none;
         }
 
         /* Aurora Motion */
@@ -294,41 +319,38 @@ export default function About() {
         }
 
         @keyframes aboutMintFloat {
-          from {
-            transform: translate3d(0, 0, 0);
-          }
           to {
             transform: translate3d(40px, 20px, 0);
           }
         }
 
         @keyframes aboutBlueFloat {
-          from {
-            transform: translate3d(0, 0, 0);
-          }
           to {
             transform: translate3d(-35px, -20px, 0);
           }
         }
 
-        /* Accessibility */
+        /* Mobile & Tablet Reveal */
+        @media (width < 1024px) and (prefers-reduced-motion: no-preference) {
+          .about-reason {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 500ms ease-out, transform 500ms ease-out;
+          }
+
+          .about-reason.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        /* Reduced Motion */
         @media (prefers-reduced-motion: reduce) {
           .about-line-reveal,
           .about-image-reveal {
             opacity: 1;
             transform: none;
             transition: none;
-          }
-
-          .about-image-inner {
-            transform: none;
-            transition: none;
-          }
-
-          .about-spotlight-mint,
-          .about-spotlight-blue {
-            animation: none;
-            transform: none;
           }
         }
       `}</style>
