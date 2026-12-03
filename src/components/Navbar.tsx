@@ -194,7 +194,7 @@ export default function Navbar() {
       {isMenuOpen && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-80px)] overflow-y-auto overscroll-contain border-t border-[#E0EAE3] bg-white shadow-sm lg:hidden"
+          className="mobile-menu-enter absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-80px)] overflow-y-auto overscroll-contain border-t border-[#E0EAE3] bg-white shadow-sm lg:hidden"
         >
           <div className="flex flex-col gap-2 px-5 py-5">
             {navLinks.map((link) => {
