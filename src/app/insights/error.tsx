@@ -14,11 +14,11 @@ export default function InsightsError({
   }, [error]);
 
   return (
-    <main className="flex min-h-[calc(100dvh-80px)] items-center justify-center bg-[#F8FBF9] px-5 py-20">
+    <main className="insights-page flex min-h-[calc(100dvh-80px)] items-center justify-center px-5 py-20">
       <div className="w-full max-w-xl text-center">
         <div
           aria-hidden="true"
-          className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#E2F1E9] text-3xl text-[#07583F]"
+          className="mx-auto flex size-16 items-center justify-center rounded-full bg-[#E2F1E9] text-3xl text-[#07583F]"
         >
           !
         </div>
@@ -28,13 +28,13 @@ export default function InsightsError({
         </h1>
 
         <p className="mt-5 text-body leading-[1.8] text-[#506960]">
-          ระบบกำลังมีปัญหาในการเชื่อมต่อข้อมูล กรุณาลองใหม่อีกครั้งในอีกสักครู่
+          ระบบไม่สามารถโหลดข้อมูลได้ กรุณาลองใหม่อีกครั้งในอีกสักครู่
         </p>
 
         <button
           type="button"
           onClick={reset}
-          className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#07583F] px-8 text-body font-semibold text-white transition-colors hover:bg-[#064B36]"
+          className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#07583F] px-8 text-body font-semibold text-white transition-colors hover:bg-[#064B36] motion-reduce:transition-none"
         >
           ลองโหลดอีกครั้ง
         </button>

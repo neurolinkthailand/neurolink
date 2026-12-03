@@ -22,35 +22,39 @@
   --radius-button: 999px;
 }
 
-/* Expose custom tokens as Tailwind utilities */
 @theme inline {
+  /* Colors */
   --color-brand: var(--color-primary);
   --color-brand-hover: var(--color-primary-hover);
   --color-brand-accent: var(--color-accent);
   --color-brand-ice: var(--color-accent-light);
   --color-page: var(--color-background);
-  --color-surface: var(--color-surface);
+  --color-surface: #ffffff;
   --color-ink: var(--color-text);
   --color-muted: var(--color-text-muted);
   --color-outline: var(--color-border);
 
   /* Typography */
-  --text-caption: 0.875rem; /* 14px */
-  --text-body: 1rem; /* 16px */
-  --text-lead: 1.125rem; /* 18px */
+  --text-caption: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
 
-  --text-h4: 1.25rem; /* 20px */
-  --text-h4-desktop: 1.5rem; /* 24px */
-
-  --text-h3: 1.375rem; /* 22px */
-
-  --text-h2: 1.75rem; /* 28px */
-  --text-h2-desktop: 2.5rem; /* 40px */
-
-  --text-h1: 2.25rem; /* 36px */
-  --text-h1-desktop: 3.25rem; /* 52px */
+  --text-h4: 1.25rem;
+  --text-h4-desktop: 1.5rem;
+  --text-h3: 1.375rem;
+  --text-h2: 1.75rem;
+  --text-h2-desktop: 2.5rem;
+  --text-h1: 2.25rem;
+  --text-h1-desktop: 3.25rem;
 
   --font-sans: var(--font-ibm-plex-thai);
+}
+
+/* Base */
+
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -72,16 +76,29 @@ a {
   outline-offset: 3px;
 }
 
-html {
-  scroll-behavior: auto;
-  scroll-padding-top: 80px;
-}
+/* Shared Keyframes */
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@keyframes light-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
   }
 }
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Home Hero */
 
 @keyframes hero-glass-rise {
   from {
@@ -99,60 +116,18 @@ html {
   animation: hero-glass-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-glass-enter {
-    animation: none;
-  }
-}
-
-@keyframes hero-light-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 .hero-light-trail {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: hero-light-draw 1.5s ease-out 1.5s forwards;
-}
-
-@keyframes hero-light-node-appear {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+  animation: light-draw 1.5s ease-out 1.5s forwards;
 }
 
 .hero-light-node {
   opacity: 0;
-  animation: hero-light-node-appear 600ms ease-out 2.3s forwards;
+  animation: fade-in 600ms ease-out 2.3s forwards;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-light-trail {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-
-  .hero-light-node {
-    animation: none;
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html:has(#article-content:target) {
-    scroll-behavior: smooth;
-  }
-}
+/* About Section */
 
 .about-line-reveal {
   transform: scaleX(0);
@@ -167,39 +142,26 @@ html {
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .about-line-reveal {
-    transform: scaleX(1);
-    opacity: 1;
-    transition: none;
-  }
-}
+/* Insights Background */
 
 .insights-page {
   background-color: #fafcfb;
 }
 
-/* Desktop */
 .insights-background-content {
-  background-image: url("/images/insights/insights-bg.png");
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: cover;
+  background: url("/images/insights/insights-bg.png") center top / cover
+    no-repeat;
 }
 
 @media (max-width: 767px) {
   .insights-background-content {
     background-image: url("/images/insights/insights-bg-mobile.png");
     background-size: 100% auto;
-    background-position: center top;
   }
 }
 
-/* =========================================
-   INSIGHTS HERO — PREMIUM MOTION
-   ========================================= */
+/* Insights Hero */
 
-/* Staggered glass reveal */
 @keyframes insights-glass-enter {
   from {
     opacity: 0;
@@ -216,7 +178,6 @@ html {
   animation: insights-glass-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Gentle glass hover */
 .insights-glass-hover {
   transition:
     transform 300ms ease,
@@ -224,7 +185,7 @@ html {
     box-shadow 300ms ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .group\/topic:hover .insights-glass-hover {
     transform: translateY(-5px);
     box-shadow:
@@ -233,49 +194,19 @@ html {
   }
 }
 
-/* Cyan light trail draw */
-@keyframes insights-trail-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 .insights-cyan-trail,
 .insights-cyan-glow {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: insights-trail-draw 1800ms ease-in-out forwards;
+  animation: light-draw 1800ms ease-in-out forwards;
 }
 
 .insights-cyan-glow {
   animation-delay: 100ms;
 }
 
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .insights-glass-reveal,
-  .insights-cyan-trail,
-  .insights-cyan-glow {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    stroke-dashoffset: 0;
-  }
+/* About Hero */
 
-  .insights-glass-hover {
-    transition: none;
-  }
-}
-
-/* =========================================
-   ABOUT HERO — PREMIUM MOTION
-   ========================================= */
-
-/* Text staggered reveal */
 @keyframes about-text-rise {
   from {
     opacity: 0;
@@ -308,33 +239,133 @@ html {
   animation-delay: 700ms;
 }
 
-/* Light trail drawing */
-@keyframes about-light-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 .about-light-line,
 .about-light-glow {
-  pathlength: 1;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: about-light-draw 2200ms ease-in-out 300ms forwards;
+  animation: light-draw 2200ms ease-in-out 300ms forwards;
 }
 
-/* Accessibility */
+/* Article Content */
+
+.article-content {
+  @apply wrap-break-word text-body leading-[1.9] text-[#40574E];
+
+  p {
+    @apply mb-3;
+
+    &:last-child {
+      @apply mb-0;
+    }
+  }
+
+  h2,
+  h3,
+  h4 {
+    @apply scroll-mt-8 text-[#0B3328];
+  }
+
+  h2 {
+    @apply mt-7 mb-4 text-h4-desktop font-bold leading-[1.4];
+
+    &:first-child {
+      @apply mt-0;
+    }
+  }
+
+  h3,
+  h4 {
+    @apply mb-3 font-semibold;
+  }
+
+  h3 {
+    @apply mt-6 text-h3;
+  }
+
+  h4 {
+    @apply mt-5 text-h4;
+  }
+
+  ul,
+  ol {
+    @apply mb-5 pl-6;
+  }
+
+  ul {
+    @apply list-disc;
+  }
+
+  ol {
+    @apply list-decimal;
+  }
+
+  li {
+    @apply mb-2;
+  }
+
+  a {
+    @apply font-medium text-[#087D56] underline underline-offset-4;
+  }
+
+  blockquote {
+    @apply my-7 border-l-[3px] border-[#7AB69D] pl-5 italic;
+  }
+
+  figure {
+    @apply my-8;
+  }
+
+  figcaption {
+    @apply mt-3 text-center text-caption text-[#71867C];
+  }
+
+  img {
+    @apply my-7 h-auto max-w-full rounded-2xl;
+  }
+
+  @variant lg {
+    @apply text-lead leading-[1.95];
+
+    h2 {
+      @apply text-h2;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#article-content :target) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reduced Motion */
+
 @media (prefers-reduced-motion: reduce) {
-  .about-text-reveal,
-  .about-light-line,
-  .about-light-glow {
+  .hero-glass-enter,
+  .hero-light-node,
+  .insights-glass-reveal,
+  .about-text-reveal {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  .hero-light-trail,
+  .insights-cyan-trail,
+  .insights-cyan-glow,
+  .about-light-line,
+  .about-light-glow {
+    animation: none;
     stroke-dashoffset: 0;
+  }
+
+  .about-line-reveal {
+    transform: scaleX(1);
+    opacity: 1;
+    transition: none;
+  }
+
+  .insights-glass-hover {
+    transition: none;
   }
 }
