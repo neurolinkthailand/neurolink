@@ -100,16 +100,22 @@ export default function Navbar() {
   }
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-in-out motion-reduce:transition-none ${
-        isTransparentPage && !isScrolled
-          ? "bg-white/15 backdrop-blur-sm"
-          : "bg-white/95 shadow-sm backdrop-blur-xl"
-      }`}
-    >
+    <header className="sticky top-0 z-50 w-full">
+      {/* Navbar Background */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-in-out motion-reduce:transition-none ${
+          isMenuOpen
+            ? "bg-white"
+            : isTransparentPage && !isScrolled
+              ? "bg-white/15 backdrop-blur-sm"
+              : "bg-white/95 shadow-sm backdrop-blur-xl"
+        }`}
+      />
+
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-10"
+        className="relative mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-10"
       >
         {/* Logo */}
         <Link
@@ -178,24 +184,18 @@ export default function Navbar() {
           onClick={() => setIsMenuOpen((open) => !open)}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
-          aria-controls="mobile-menu"
+          aria-controls={isMenuOpen ? "mobile-menu" : undefined}
         >
           {isMenuOpen ? "✕" : "☰"}
         </button>
       </nav>
 
       {/* Mobile Navigation */}
-      <div
-        id="mobile-menu"
-        aria-hidden={!isMenuOpen}
-        inert={!isMenuOpen}
-        className={`absolute inset-x-0 top-full z-50 grid overflow-hidden border-t border-[#E0EAE3] transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:hidden ${
-          isMenuOpen
-            ? "grid-rows-[1fr] opacity-100"
-            : "pointer-events-none grid-rows-[0fr] opacity-0"
-        } ${isScrolled ? "bg-white/95 backdrop-blur-xl" : "bg-white"}`}
-      >
-        <div className="min-h-0 overflow-hidden">
+      {isMenuOpen && (
+        <div
+          id="mobile-menu"
+          className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-80px)] overflow-y-auto overscroll-contain border-t border-[#E0EAE3] bg-white shadow-sm lg:hidden"
+        >
           <div className="flex flex-col gap-2 px-5 py-5">
             {navLinks.map((link) => {
               const active = isActive(link);
@@ -226,7 +226,7 @@ export default function Navbar() {
             </Link>
           </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }
