@@ -1,3 +1,4 @@
+"use client";
 import Button from "@/components/Button";
 
 export default function SolutionsHero() {
@@ -30,7 +31,23 @@ export default function SolutionsHero() {
             เพื่อคุณภาพชีวิตที่ดีขึ้นในทุกวัน
           </p>
 
-          <Button href="#solution-portfolio" className="mt-6 lg:mt-8">
+          <Button
+            href="#solution-portfolio"
+            className="mt-6 lg:mt-8"
+            onClick={(e) => {
+              e.preventDefault();
+
+              document.getElementById("solution-portfolio")?.scrollIntoView({
+                behavior: "smooth",
+              });
+
+              window.history.replaceState(
+                null,
+                "",
+                window.location.pathname + window.location.search,
+              );
+            }}
+          >
             สำรวจโซลูชันของเรา
           </Button>
         </div>
