@@ -431,3 +431,149 @@ a {
     translate: 350% 0;
   }
 }
+
+/* Solutions Hero Motion */
+
+.solutions-energy {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.28) 48%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+}
+
+.solutions-glow {
+  position: absolute;
+  left: 50%;
+  top: 73%;
+  width: 180px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(70, 255, 201, 0.3),
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+
+.solutions-particles {
+  position: absolute;
+  inset: 55% 5% 10%;
+}
+
+.solutions-particles span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff8dc;
+  box-shadow: 0 0 12px 3px #e8d49b;
+  opacity: 0;
+}
+
+.solutions-particles span:nth-child(1) {
+  left: 15%;
+  top: 60%;
+}
+
+.solutions-particles span:nth-child(2) {
+  left: 35%;
+  top: 25%;
+  animation-delay: 1.2s;
+}
+
+.solutions-particles span:nth-child(3) {
+  left: 60%;
+  top: 45%;
+  animation-delay: 2.4s;
+}
+
+.solutions-particles span:nth-child(4) {
+  left: 80%;
+  top: 15%;
+  animation-delay: 3.6s;
+}
+
+.solutions-particles span:nth-child(5) {
+  left: 92%;
+  top: 55%;
+  animation-delay: 4.8s;
+}
+
+@media (min-width: 1024px) {
+  .solutions-glow {
+    left: 55%;
+    top: 63%;
+    width: 300px;
+  }
+
+  .solutions-particles {
+    inset: 30% 3% 15% 48%;
+  }
+}
+
+@keyframes solutions-energy-flow {
+  0% {
+    transform: translateX(-100%);
+  }
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes solutions-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes solutions-particle-float {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.3;
+    transform: translateY(-40px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .solutions-energy {
+    animation: solutions-energy-flow 8s ease-in-out infinite;
+  }
+
+  .solutions-glow {
+    animation: solutions-glow-pulse 5s ease-in-out infinite;
+  }
+
+  .solutions-particles span {
+    animation-name: solutions-particle-float;
+    animation-duration: 6s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-motion {
+    display: none;
+  }
+}
+
+

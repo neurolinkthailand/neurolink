@@ -13,7 +13,7 @@ const solutions = [
       "เทคโนโลยี AI วิเคราะห์ข้อมูลจากภาพ MRI สมอง เพื่อสร้างข้อมูลเชิงปริมาณสำหรับประกอบการประเมินและติดตามสุขภาพสมอง",
     image: "/images/heuron-bg.png",
     imageAlt: "ภาพประกอบ AI วิเคราะห์ข้อมูล MRI สมอง",
-    href: "/heuron",
+    href: "/solutions/heuron",
     cta: "Explore HEURON AgingCare",
     color: "green",
     styles: {
@@ -35,7 +35,7 @@ const solutions = [
       "ผลิตภัณฑ์ที่พัฒนาขึ้นเพื่อการดูแลสุขภาพอย่างต่อเนื่อง โดยคัดเลือกสารสกัดและส่วนประกอบสำคัญเพื่อเป็นส่วนหนึ่งของการดูแลสุขภาพในชีวิตประจำวัน",
     image: "/images/eterna-bg.png",
     imageAlt: "ภาพประกอบสารสกัดและส่วนประกอบสำคัญของ ETERNA",
-    href: "/eterna",
+    href: "/solutions/eterna",
     cta: "Discover ETERNA",
     color: "blue",
     styles: {

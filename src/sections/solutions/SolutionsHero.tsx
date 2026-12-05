@@ -1,13 +1,29 @@
 "use client";
+
 import Button from "@/components/Button";
 
 export default function SolutionsHero() {
   return (
     <section
       aria-labelledby="solutions-heading"
-      className="solutions-hero relative -mt-20 min-h-svh overflow-hidden bg-page bg-[url('/images/solutions/hero-light-mobile.png')] bg-cover bg-[center_calc(100%+64px)] md:bg-[center_calc(100%+180px)] bg-no-repeat pt-20 lg:bg-[url('/images/solutions/hero-light-desktop.png')] lg:bg-[60%_center] xl:bg-center"
+      className="solutions-hero relative isolate -mt-20 min-h-svh overflow-hidden bg-page bg-[url('/images/solutions/hero-light-mobile.png')] bg-cover bg-[center_calc(100%+64px)] bg-no-repeat pt-20 md:bg-[center_calc(100%+180px)] lg:bg-[url('/images/solutions/hero-light-desktop.png')] lg:bg-[40%_center] xl:bg-center"
     >
-      <div className="mx-auto max-w-7xl px-5 pt-20 text-center sm:px-8 md:pt-24 lg:max-w-[1440px] lg:px-14 lg:text-left xl:pt-28">
+      <div
+        aria-hidden="true"
+        className="solutions-motion pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="solutions-energy hidden lg:block" />
+        <div className="solutions-glow" />
+        <div className="solutions-particles">
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-20 text-center sm:px-8 md:pt-24 lg:max-w-[1440px] lg:px-14 xl:px-24 lg:text-left xl:pt-28">
         <div className="solutions-hero-content mx-auto max-w-[580px] lg:mx-0">
           <p className="text-caption font-semibold tracking-[0.18em] text-[#398366]">
             NEUROLINK AI — OUR SOLUTIONS

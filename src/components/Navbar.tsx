@@ -28,10 +28,17 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const isTransparentPage = ["/", "/about", "/solutions", "/insights"].includes(
-    pathname,
-  );
-  
+  const isTransparentPage = [
+    "/",
+    "/about",
+    "/solutions",
+    "/insights",
+    "/solutions/heuron",
+  ].includes(pathname);
+
+  const isDarkHero =
+    pathname === "/solutions/heuron" && !isScrolled && !isMenuOpen;
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -109,9 +116,11 @@ export default function Navbar() {
         className={`pointer-events-none absolute inset-0 transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-in-out motion-reduce:transition-none ${
           isMenuOpen
             ? "bg-white"
-            : isTransparentPage && !isScrolled
-              ? "bg-white/15 backdrop-blur-sm"
-              : "bg-white/95 shadow-sm backdrop-blur-xl"
+            : isDarkHero
+              ? "bg-transparent"
+              : isTransparentPage && !isScrolled
+                ? "bg-white/15 backdrop-blur-sm"
+                : "bg-white/95 shadow-sm backdrop-blur-xl"
         }`}
       />
 
@@ -133,7 +142,9 @@ export default function Navbar() {
             height={54}
             sizes="(max-width: 639px) 145px, (max-width: 1023px) 170px, 250px"
             priority
-            className="h-auto w-[145px] object-contain sm:w-[170px] lg:w-[250px]"
+            className={`h-auto w-[145px] object-contain sm:w-[170px] lg:w-[250px] ${
+              isDarkHero ? "brightness-0 invert" : ""
+            }`}
           />
         </Link>
 
@@ -148,19 +159,25 @@ export default function Navbar() {
                 href={link.href}
                 onClick={link.href === "/" ? scrollToHome : undefined}
                 aria-current={active ? "page" : undefined}
-                className={`relative py-2 text-body transition-colors duration-300 hover:text-[#07583F] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#07583F] ${
-                  active
-                    ? "font-semibold text-[#07583F]"
-                    : "font-medium text-[#506960]"
+                className={`relative py-2 text-body transition-colors duration-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${
+                  active ? "font-semibold" : "font-medium"
+                } ${
+                  isDarkHero
+                    ? active
+                      ? "text-white"
+                      : "text-white/80 hover:text-white"
+                    : active
+                      ? "text-[#07583F]"
+                      : "text-[#506960] hover:text-[#07583F]"
                 }`}
               >
                 {link.label}
 
                 <span
                   aria-hidden="true"
-                  className={`absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-[#07583F] transition-transform duration-300 motion-reduce:transition-none ${
-                    active ? "scale-x-100" : "scale-x-0"
-                  }`}
+                  className={`absolute bottom-0 left-0 h-0.5 w-full rounded-full transition-transform duration-300 motion-reduce:transition-none ${
+                    isDarkHero ? "bg-[#5EEAD4]" : "bg-[#07583F]"
+                  } ${active ? "scale-x-100" : "scale-x-0"}`}
                 />
               </Link>
             );
@@ -170,11 +187,11 @@ export default function Navbar() {
         <Button
           href="/#contact"
           onClick={scrollToContact}
-          variant="primary"
+          variant={isDarkHero ? "secondary" : "primary"}
           color="green"
           size="md"
           showArrow={false}
-          className="hidden! min-h-12 px-6 text-body focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#07583F] lg:inline-flex!"
+          className="hidden! min-h-12 px-6 text-body focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current lg:inline-flex!"
         >
           Contact Us
         </Button>
@@ -182,7 +199,9 @@ export default function Navbar() {
         {/* Mobile Menu Toggle */}
         <button
           type="button"
-          className="flex size-12 items-center justify-center rounded-lg text-2xl text-[#07583F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07583F] lg:hidden"
+          className={`flex size-12 items-center justify-center rounded-lg text-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current lg:hidden ${
+            isDarkHero ? "text-white" : "text-[#07583F]"
+          }`}
           onClick={() => setIsMenuOpen((open) => !open)}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}

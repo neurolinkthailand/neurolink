@@ -88,7 +88,7 @@ export default function Hero() {
       />
 
       {/* Hero Layout */}
-      <div className="relative mx-auto grid min-h-dvh max-w-[1440px] grid-cols-1 content-center gap-10 px-5 pb-12 pt-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-8 lg:px-14 lg:py-24">
+      <div className="relative mx-auto grid min-h-dvh max-w-[1440px] grid-cols-1 content-center gap-10 px-5 pb-12 pt-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-8 lg:px-24 lg:py-24">
         {/* Hero Content */}
         <div className="relative z-10 mx-auto w-full max-w-[650px] text-center lg:mx-0 lg:text-left">
           <p className="mx-auto max-w-[300px] text-[12px] font-medium leading-[1.9] tracking-[0.18em] text-[#506960] lg:mx-0 lg:max-w-none lg:text-body lg:tracking-[0.12em]">

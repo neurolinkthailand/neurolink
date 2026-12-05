@@ -3,7 +3,7 @@ export default function AboutPage() {
     <main>
       <section
         aria-labelledby="about-heading"
-        className="relative isolate -mt-20 flex min-h-svh items-start overflow-hidden bg-[#EAF7FC] bg-[url('/images/about/about-hero-mobile-bg.png')] bg-cover bg-center bg-no-repeat px-5 pb-20 pt-40 sm:px-8 lg:items-center lg:bg-[url('/images/about/about-hero-bg.png')] lg:px-14 lg:pb-24 lg:pt-20"
+        className="relative isolate -mt-20 flex min-h-svh items-start overflow-hidden bg-[#EAF7FC] bg-[url('/images/about/about-hero-mobile-bg.png')] bg-cover bg-center bg-no-repeat px-5 pb-20 pt-40 sm:px-8 lg:items-center lg:bg-[url('/images/about/about-hero-bg.png')] lg:px-24 lg:pb-24 lg:pt-20"
       >
         {/* Soft Overlay */}
         <div
