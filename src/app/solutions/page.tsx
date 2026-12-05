@@ -1,10 +1,9 @@
-import ComingSoon from "@/components/ComingSoon";
-
-export const metadata = {
-  title: "Solutions",
-  robots: { index: false },
-};
+import SolutionsHero from "@/sections/solutions/SolutionsHero";
 
 export default function SolutionsPage() {
-  return <ComingSoon title="Solutions" />;
+  return (
+    <main>
+      <SolutionsHero />
+    </main>
+  );
 }

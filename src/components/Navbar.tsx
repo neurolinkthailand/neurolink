@@ -28,8 +28,10 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const isTransparentPage = pathname === "/" || pathname === "/about";
-
+  const isTransparentPage = ["/", "/about", "/solutions", "/insights"].includes(
+    pathname,
+  );
+  
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
