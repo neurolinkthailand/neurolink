@@ -1,4 +1,3 @@
-
 export type Insight = {
   id: string;
   slug: string;

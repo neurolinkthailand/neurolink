@@ -1,4 +1,4 @@
-
+import { cache } from "react";
 import type { Insight, InsightRecord } from "@/types/insight";
 
 const API_URL = (
@@ -56,9 +56,11 @@ function isPublished(article: ApiArticle): boolean {
   );
 }
 
-async function fetchFromApi(
-  path: string
-): Promise<Response> {
+function isNews(article: ApiArticle): boolean {
+  return article.category?.slug === "news";
+}
+
+async function fetchFromApi(path: string): Promise<Response> {
   const response = await fetch(`${API_URL}${path}`, {
     cache: "no-store",
     signal: AbortSignal.timeout(API_TIMEOUT),
@@ -71,7 +73,7 @@ async function fetchFromApi(
   return response;
 }
 
-async function fetchArticles(): Promise<ApiArticle[]> {
+const fetchArticles = cache(async (): Promise<ApiArticle[]> => {
   const response = await fetchFromApi("/api/articles");
 
   if (response.status === 404) {
@@ -84,42 +86,45 @@ async function fetchArticles(): Promise<ApiArticle[]> {
     throw new Error("Invalid articles API response");
   }
 
-  return data as ApiArticle[];
+  return (data as ApiArticle[])
+    .filter(isPublished)
+    .sort(
+      (a, b) =>
+        Date.parse(b.publishedAt!) -
+        Date.parse(a.publishedAt!)
+    );
+});
+
+function toSummary(article: ApiArticle): Insight {
+  const {
+    id,
+    slug,
+    title,
+    excerpt,
+    coverImage,
+    imageAlt,
+    category,
+    publishedAt,
+  } = normalizeArticle(article);
+
+  return {
+    id,
+    slug,
+    title,
+    excerpt,
+    coverImage,
+    imageAlt,
+    category,
+    publishedAt,
+  };
 }
 
 export async function getAllInsights(): Promise<Insight[]> {
   const articles = await fetchArticles();
 
   return articles
-    .filter(isPublished)
-    .sort(
-      (a, b) =>
-        Date.parse(b.publishedAt!) -
-        Date.parse(a.publishedAt!)
-    )
-    .map((article) => {
-      const {
-        id,
-        slug,
-        title,
-        excerpt,
-        coverImage,
-        imageAlt,
-        category,
-        publishedAt,
-      } = normalizeArticle(article);
-
-      return {
-        id,
-        slug,
-        title,
-        excerpt,
-        coverImage,
-        imageAlt,
-        category,
-        publishedAt,
-      };
-    });
+    .filter((article) => !isNews(article))
+    .map(toSummary);
 }
 
 export async function getLatestInsights(
@@ -132,6 +137,14 @@ export async function getLatestInsights(
     console.error("Failed to load latest insights:", error);
     return [];
   }
+}
+
+export async function getAllNews(): Promise<Insight[]> {
+  const articles = await fetchArticles();
+
+  return articles
+    .filter(isNews)
+    .map(toSummary);
 }
 
 export async function getInsightBySlug(
