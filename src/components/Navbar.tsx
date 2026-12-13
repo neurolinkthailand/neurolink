@@ -34,6 +34,7 @@ export default function Navbar() {
     "/solutions",
     "/insights",
     "/solutions/heuron",
+    "/solutions/eterna",
   ].includes(pathname);
 
   const isDarkHero =

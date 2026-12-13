@@ -1,10 +1,17 @@
-import ComingSoon from "@/components/ComingSoon";
-
-export const metadata = {
-  title: "ETERNA",
-  robots: { index: false },
-};
+import EternaFAQ from "@/sections/eterna/EternaFAQ";
+import EternaHero from "@/sections/eterna/EternaHero";
+import EternaIngredients from "@/sections/eterna/EternaIngredients";
+import EternaStory from "@/sections/eterna/EternaStory";
+import EternaTestimonials from "@/sections/eterna/EternaTestimonials";
 
 export default function EternaPage() {
-  return <ComingSoon title="ETERNA" />;
+  return (
+    <main>
+      <EternaHero />
+      <EternaStory />
+      <EternaIngredients />
+      <EternaTestimonials />
+      <EternaFAQ />
+    </main>
+  );
 }

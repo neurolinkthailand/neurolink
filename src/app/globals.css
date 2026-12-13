@@ -453,11 +453,7 @@ a {
   width: 180px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(70, 255, 201, 0.3),
-    transparent 70%
-  );
+  background: radial-gradient(circle, rgba(70, 255, 201, 0.3), transparent 70%);
   transform: translate(-50%, -50%);
   mix-blend-mode: screen;
 }
@@ -576,4 +572,93 @@ a {
   }
 }
 
+.eterna-wave {
+  stroke-dasharray: 200;
+  animation: eterna-wave 3s ease-in-out infinite;
+}
 
+@keyframes eterna-wave {
+  0% {
+    stroke-dashoffset: 200;
+    opacity: 0;
+  }
+
+  40%,
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: -200;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eterna-wave {
+    animation: none;
+  }
+}
+
+@keyframes eterna-story-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* ETERNA Story — Mobile Reveal */
+@media (width < 1024px) and (prefers-reduced-motion: no-preference) {
+  .eterna-story-capsule {
+    transform: translateY(155%);
+    transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1) 0.8s;
+  }
+
+  .eterna-story-content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.8s ease 2.2s,
+      transform 0.8s ease 2.2s;
+  }
+
+  .eterna-story[data-revealed="true"] .eterna-story-capsule {
+    transform: translateY(0);
+    animation: eterna-story-float 5s ease-in-out 2.8s infinite;
+  }
+
+  .eterna-story[data-revealed="true"] .eterna-story-content {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ETERNA Story — Desktop Reveal */
+@media (width >= 1024px) and (prefers-reduced-motion: no-preference) {
+  .eterna-story-capsule {
+    transform: translateY(25%) scale(0.92);
+    transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s;
+  }
+
+  .eterna-story-content {
+    opacity: 0;
+    transform: translateX(32px);
+    transition:
+      opacity 0.9s ease 2.1s,
+      transform 0.9s ease 2.1s;
+  }
+
+  .eterna-story[data-revealed="true"] .eterna-story-capsule {
+    transform: translateY(0) scale(1);
+    animation: eterna-story-float 5s ease-in-out 2.6s infinite;
+  }
+
+  .eterna-story[data-revealed="true"] .eterna-story-content {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
