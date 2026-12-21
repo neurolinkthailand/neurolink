@@ -75,6 +75,7 @@ export default function EternaHero() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:mt-8 lg:justify-start">
             <Button
               href="#ingredients"
+              color="blue"
               onClick={(e) => {
                 e.preventDefault();
                 document.getElementById("ingredients")?.scrollIntoView({
@@ -85,7 +86,9 @@ export default function EternaHero() {
               ดูส่วนประกอบ
             </Button>
 
-            <Button href="/#contact">สอบถามข้อมูล</Button>
+            <Button href="https://lin.ee/ok8xRVw" color="blue">
+              สอบถามข้อมูล
+            </Button>
           </div>
         </div>
       </div>

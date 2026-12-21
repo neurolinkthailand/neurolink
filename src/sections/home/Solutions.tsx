@@ -5,12 +5,11 @@ import SolutionsAurora from "@/components/SolutionsAurora";
 
 const solutions = [
   {
-    number: "01",
     category: "AI-POWERED BRAIN MRI ANALYSIS",
     name: "HEURON AgingCare",
     headline: "เข้าใจสุขภาพสมองผ่านเทคโนโลยี AI",
     description:
-      "เทคโนโลยี AI วิเคราะห์ข้อมูลจากภาพ MRI สมอง เพื่อสร้างข้อมูลเชิงปริมาณสำหรับประกอบการประเมินและติดตามสุขภาพสมอง",
+      "วิเคราะห์ภาพ MRI สมองด้วย AI เพื่อให้ข้อมูลเชิงปริมาณสำหรับประกอบการประเมินและติดตามสุขภาพสมอง",
     image: "/images/heuron-bg.png",
     imageAlt: "ภาพประกอบ AI วิเคราะห์ข้อมูล MRI สมอง",
     href: "/solutions/heuron",
@@ -21,20 +20,18 @@ const solutions = [
       overlay:
         "bg-[linear-gradient(90deg,rgba(248,252,250,0.98)_0%,rgba(248,252,250,0.94)_28%,rgba(248,252,250,0.45)_43%,transparent_55%)]",
       accent: "text-[#176349]",
-      line: "bg-[#91B7A4]",
       title: "text-[#0B3328]",
       description: "text-[#40584E]",
     },
   },
   {
-    number: "02",
     category: "EVERYDAY WELLNESS",
     name: "ETERNA",
     headline: "ใส่ใจสุขภาพในทุกวัน",
     description:
-      "ผลิตภัณฑ์ที่พัฒนาขึ้นเพื่อการดูแลสุขภาพอย่างต่อเนื่อง โดยคัดเลือกสารสกัดและส่วนประกอบสำคัญเพื่อเป็นส่วนหนึ่งของการดูแลสุขภาพในชีวิตประจำวัน",
+      "ผลิตภัณฑ์เสริมอาหารจากสารสกัดธรรมชาติ \nสำหรับการดูแลตัวเองในทุกวัน",
     image: "/images/eterna-bg.png",
-    imageAlt: "ภาพประกอบสารสกัดและส่วนประกอบสำคัญของ ETERNA",
+    imageAlt: "ผลิตภัณฑ์เสริมอาหาร ETERNA",
     href: "/solutions/eterna",
     cta: "Discover ETERNA",
     color: "blue",
@@ -43,7 +40,6 @@ const solutions = [
       overlay:
         "bg-[linear-gradient(90deg,rgba(248,250,252,0.98)_0%,rgba(248,250,252,0.94)_28%,rgba(248,250,252,0.45)_43%,transparent_55%)]",
       accent: "text-[#8C6B2B]",
-      line: "bg-[#C5AB76]",
       title: "text-[#173A4A]",
       description: "text-[#405565]",
     },
@@ -54,6 +50,7 @@ export default function Solutions() {
   return (
     <section
       id="solutions"
+      aria-labelledby="solutions-heading"
       className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#EAF4F2_0%,#F4F9F7_18%,#FFFFFF_48%)] px-5 py-12 lg:px-14"
     >
       <SolutionsAurora />
@@ -64,7 +61,10 @@ export default function Solutions() {
             OUR SOLUTIONS
           </p>
 
-          <h2 className="mt-3 text-h2 font-bold leading-tight tracking-tight text-[#0B3328] lg:text-h2-desktop">
+          <h2
+            id="solutions-heading"
+            className="mt-3 text-h2 font-bold leading-tight tracking-tight text-[#0B3328] lg:text-h2-desktop"
+          >
             เทคโนโลยีและนวัตกรรม
             <br className="lg:hidden" />
             <span className="whitespace-nowrap text-[#16845F]">
@@ -87,7 +87,7 @@ export default function Solutions() {
               reverseDelay={index === 0 ? 200 : 0}
             >
               <article
-                className={`relative isolate overflow-hidden rounded-[24px] border bg-white md:min-h-[340px] md:border-white/90 ${solution.styles.card}`}
+                className={`relative isolate overflow-hidden rounded-3xl border bg-white md:min-h-85 md:border-white/90 ${solution.styles.card}`}
               >
                 {/* Tablet / Desktop Background */}
                 <div className="pointer-events-none absolute inset-0 -z-20 hidden md:block">
@@ -118,43 +118,32 @@ export default function Solutions() {
 
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent via-white/15 to-white"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-linear-to-b from-transparent via-white/15 to-white"
                   />
                 </div>
 
                 {/* Content */}
-                <div className="relative flex flex-col items-start px-6 pb-7 pt-6 sm:px-8 md:min-h-[340px] md:w-[55%] md:justify-center md:px-6 md:py-7 lg:w-[49%] lg:px-10">
-                  <div
-                    className={`flex items-start gap-3 ${solution.styles.accent}`}
+                <div className="relative flex flex-col items-start px-6 pb-7 pt-6 sm:px-8 md:min-h-85 md:w-[55%] md:justify-center md:px-6 md:py-7 lg:w-[49%] lg:px-10">
+                  <p
+                    className={`text-caption font-medium leading-normal tracking-wide ${solution.styles.accent}`}
                   >
-                    <span className="shrink-0 text-caption font-medium">
-                      {solution.number}
-                    </span>
-
-                    <span
-                      aria-hidden="true"
-                      className={`mt-[11px] h-px w-6 shrink-0 ${solution.styles.line}`}
-                    />
-
-                    <p className="text-caption font-medium leading-[1.5] tracking-[0.025em]">
-                      {solution.category}
-                    </p>
-                  </div>
+                    {solution.category}
+                  </p>
 
                   <h3
-                    className={`mt-4 text-[27px] font-bold leading-[1.2] tracking-[-0.02em] sm:text-[30px] lg:text-[32px] ${solution.styles.title}`}
+                    className={`mt-4 text-[27px] font-bold leading-tight tracking-tight sm:text-3xl lg:text-[32px] ${solution.styles.title}`}
                   >
                     {solution.name}
                   </h3>
 
                   <p
-                    className={`mt-3 text-h4 font-semibold leading-[1.5] ${solution.styles.accent}`}
+                    className={`mt-3 text-h4 font-semibold leading-normal ${solution.styles.accent}`}
                   >
                     {solution.headline}
                   </p>
 
                   <p
-                    className={`mt-3 max-w-[450px] text-body leading-[1.8] ${solution.styles.description}`}
+                    className={`mt-3 max-w-[450px] whitespace-pre-line text-body leading-[1.8] ${solution.styles.description}`}
                   >
                     {solution.description}
                   </p>

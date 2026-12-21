@@ -52,7 +52,7 @@ export default function Contact() {
       ref={sectionRef}
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-white bg-[url('/images/contact-mobile.png')] bg-cover bg-center bg-no-repeat px-5 py-16 sm:px-8 lg:bg-[url('/images/contact-desktop.png')] lg:px-14 lg:py-24"
+      className="relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-white bg-[url('/images/contact-mobile.png')] bg-cover bg-center bg-no-repeat px-5 py-16 sm:px-8 lg:min-h-0 lg:bg-[url('/images/contact-desktop.png')] lg:px-14 lg:py-20"
     >
       <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
         {/* Introduction */}
