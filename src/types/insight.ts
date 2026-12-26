@@ -6,6 +6,7 @@ export type Insight = {
   coverImage: string;
   imageAlt: string;
   category: string;
+  categorySlug: string;
   publishedAt: string;
 };
 

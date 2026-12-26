@@ -1,10 +1,34 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Mail, ArrowUpRight, MessageCircle } from "lucide-react";
+import { Mail, ArrowUpRight, MessageCircle, MessageSquare } from "lucide-react";
 import Link from "next/link";
 
 const email = "neurolinkthailand@gmail.com";
+
+function FacebookIcon({
+  size = 24,
+  strokeWidth = 1.8,
+}: {
+  size?: number;
+  strokeWidth?: number;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
 
 const contactChannels = [
   {
@@ -21,6 +45,13 @@ const contactChannels = [
     href: `mailto:${email}`,
     icon: Mail,
     external: false,
+  },
+  {
+    title: "Facebook",
+    description: "ติดตามข่าวสารและพูดคุยกับทีมงานผ่าน Facebook",
+    href: "https://www.facebook.com/share/1Evv9rLuXT/",
+    icon: FacebookIcon,
+    external: true,
   },
 ];
 

@@ -1,7 +1,7 @@
+import { getAllInsights } from "@/lib/insights";
 import InsightsHero from "@/sections/insights/InsightsHero";
 import FeaturedStory from "@/sections/insights/FeaturedStory";
 import InsightsExplorer from "@/components/InsightsExplorer";
-import { getAllInsights } from "@/lib/insights";
 
 export default async function InsightsPage() {
   const [featuredArticle, ...remainingArticles] = await getAllInsights();

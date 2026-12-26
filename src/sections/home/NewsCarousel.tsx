@@ -7,10 +7,9 @@ import SwipeHint from "@/components/SwipeHint";
 
 type NewsCarouselProps = {
   articles: Insight[];
-  isMock: boolean;
 };
 
-export default function NewsCarousel({ articles, isMock }: NewsCarouselProps) {
+export default function NewsCarousel({ articles }: NewsCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -31,6 +30,7 @@ export default function NewsCarousel({ articles, isMock }: NewsCarouselProps) {
 
   return (
     <div className="mt-6 lg:mt-9">
+      {/* Desktop Navigation */}
       {hasMultiple && (
         <div className="mb-5 hidden items-center justify-end gap-3 md:flex">
           <span className="mr-2 text-caption tabular-nums text-muted">
@@ -55,6 +55,7 @@ export default function NewsCarousel({ articles, isMock }: NewsCarouselProps) {
         </div>
       )}
 
+      {/* News Carousel */}
       <div className="relative overflow-hidden rounded-2xl">
         <div
           ref={trackRef}
@@ -74,7 +75,8 @@ export default function NewsCarousel({ articles, isMock }: NewsCarouselProps) {
               key={article.id}
               className="w-full shrink-0 snap-start overflow-hidden rounded-2xl border border-outline bg-white md:grid md:grid-cols-[1.15fr_1fr]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#F2F8F4] md:aspect-auto md:min-h-[360px]">
+              {/* Cover Image */}
+              <div className="relative aspect-16/10 overflow-hidden bg-[#F2F8F4] md:aspect-auto md:min-h-90">
                 {article.coverImage ? (
                   <img
                     src={article.coverImage}
@@ -91,9 +93,10 @@ export default function NewsCarousel({ articles, isMock }: NewsCarouselProps) {
                 )}
               </div>
 
+              {/* News Content */}
               <div className="flex flex-col justify-center p-6 md:p-8 lg:p-12">
                 <p className="text-caption font-semibold tracking-[0.14em] text-[#398366]">
-                  {isMock ? "PREVIEW · COMPANY NEWS" : "COMPANY NEWS"}
+                  COMPANY NEWS
                 </p>
 
                 {article.publishedAt && (
@@ -121,20 +124,51 @@ export default function NewsCarousel({ articles, isMock }: NewsCarouselProps) {
                   {article.excerpt}
                 </p>
 
-                {!isMock && (
-                  <Button
-                    href={`/insights/${article.slug}`}
-                    variant="outline"
-                    className="mt-6"
-                  >
-                    อ่านข่าวเพิ่มเติม
-                  </Button>
-                )}
+                {/* <p>
+                  Neurolink AI พาผู้บริหาร Heuron จากเกาหลีใต้
+                  เยี่ยมชมการติดตั้ง Heuron AD ณ โรงพยาบาลวิภาวดี และ V
+                  Precision Clinic เสริมการดูแลสุขภาพสมองด้วย AI ร่วมกับ MRI Dr.
+                  Donghoon Shin ผู้บริหารบริษัท Heuron จากสาธารณรัฐเกาหลีใต้
+                  พร้อมคณะ
+                  เข้าเยี่ยมชมการติดตั้งเทคโนโลยีปัญญาประดิษฐ์สำหรับวิเคราะห์ภาพสมอง
+                  Heuron AD ณ โรงพยาบาลวิภาวดี และ V Precision Clinic
+                  โดยได้รับเกียรติจาก พันโท นายแพทย์ธรณัส กระต่ายทอง
+                  ผู้อำนวยการฝ่ายการแพทย์ (Chief Medical Officer: CMO) V
+                  Precision Clinic ให้การต้อนรับและนำเยี่ยมชม ในการนี้ นายภรัณยู
+                  ฉายดิลก และนายวรรธนสกล รักปทุม กรรมการบริหาร บริษัท
+                  นิวโรลิงก์เอไอ จำกัด
+                  ร่วมนำเสนอแนวทางการให้บริการตรวจสุขภาพสมอง (Brain Health)
+                  ซึ่งผสานการตรวจด้วยเครื่องสร้างภาพด้วยสนามแม่เหล็กไฟฟ้า หรือ
+                  MRI เข้ากับการวิเคราะห์ภาพด้วยปัญญาประดิษฐ์
+                  เพื่อสนับสนุนแพทย์ในการประเมินโครงสร้างสมองและนำข้อมูลมาประกอบการวางแผนดูแลสุขภาพรายบุคคล
+                  Heuron AD เป็นซอฟต์แวร์ที่ใช้ปัญญาประดิษฐ์ช่วยวิเคราะห์ภาพ MRI
+                  สมอง
+                  โดยสามารถแบ่งส่วนโครงสร้างสมองและวิเคราะห์การฝ่อของสมองเชิงปริมาณ
+                  พร้อมเปรียบเทียบกับข้อมูลอ้างอิงตามช่วงอายุ
+                  ตลอดจนแสดงผลในรูปแบบรายงานที่ช่วยให้แพทย์อธิบายผลการตรวจและติดตามผู้รับบริการได้สะดวกยิ่งขึ้น
+                  เทคโนโลยีดังกล่าวจึงเป็นเครื่องมือสนับสนุนการประเมินความเปลี่ยนแปลงของสมอง
+                  และช่วยประกอบการคัดกรองโรคทางระบบประสาทเสื่อม
+                  รวมถึงโรคอัลไซเมอร์ โดยแพทย์จะพิจารณาผลร่วมกับประวัติ อาการ
+                  และการตรวจทางคลินิก
+                  การเยี่ยมชมครั้งนี้เป็นโอกาสในการแลกเปลี่ยนความรู้ระหว่างผู้พัฒนาเทคโนโลยีจากเกาหลีใต้
+                  ทีมแพทย์ และผู้ให้บริการในประเทศไทย เกี่ยวกับการประยุกต์ใช้ AI
+                  ร่วมกับภาพ MRI ในบริการตรวจสุขภาพสมอง
+                  เพื่อสนับสนุนการดูแลสุขภาพเชิงป้องกันและการติดตามสุขภาพสมองอย่างเป็นระบบ
+                </p> */}
+
+                <Button
+                  href={`/insights/${article.slug}`}
+                  variant="outline"
+                  className="mt-6"
+                >
+                  อ่านข่าวเพิ่มเติม
+                </Button>
               </div>
             </article>
           ))}
         </div>
 
+        {/* Mobile Swipe Hint */}
         <SwipeHint
           trackRef={trackRef}
           enabled={hasMultiple}

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, RotateCcw, X } from "lucide-react";
 import Image from "next/image";
 import Button from "@/components/Button";
 
@@ -13,54 +13,200 @@ const ingredients = [
     en: "Goji Berry Extract",
     amount: 160,
     image: "goji-berry.png",
+    description: [
+      "อุดมด้วยสารต้านอนุมูลอิสระ",
+      "ดูแลสุขภาพดวงตา",
+      "ช่วยเสริมภูมิคุ้มกัน",
+    ],
   },
   {
     name: "เห็ดหูหนูขาว",
     en: "White Jelly Mushroom Extract",
     amount: 90,
     image: "white-jelly-mushroom.png",
+    description: ["มีพอลิแซ็กคาไรด์", "ช่วยกักเก็บความชุ่มชื้น", "ดูแลผิวพรรณ"],
   },
   {
     name: "เมล็ดองุ่น",
-    en: "Grape Seed Extract",
+    en: "Grape Extract",
     amount: 60,
     image: "grape-seed.png",
+    description: ["มีโอพีซี (OPCs)", "ช่วยดูแลหลอดเลือด", "ช่วยดูแลสุขภาพผิว"],
   },
   {
     name: "ใบบัวบก",
     en: "Pennywort Extract",
     amount: 50,
     image: "pennywort.png",
+    description: [
+      "มีสารกลุ่มไตรเทอร์พีนอยด์",
+      "ดูแลสมอง ระบบประสาท",
+      "ดูแลผิวพรรณ",
+    ],
   },
   {
     name: "ปักคี้",
     en: "Astragalus Extract",
     amount: 50,
     image: "astragalus.png",
+    description: [
+      "มีแอสทรากาโลไซด์ (Astragalosides)",
+      "ช่วยเสริมภูมิคุ้มกัน",
+      "ช่วยให้รู้สึกสดชื่นและมีชีวิตชีวาขึ้น",
+    ],
   },
   {
     name: "ชะเอมเทศ",
     en: "Licorice Extract",
     amount: 25,
     image: "licorice.png",
+    description: [
+      "มีกลีไซร์ริซินและฟลาโวนอยด์",
+      "ช่วยดูแลสมดุลร่างกาย",
+      "ต้านอนุมูลอิสระ",
+    ],
   },
 ];
 
 const ingredientPositions = [
-  "left-[23%] top-[3%] w-24 sm:w-28 lg:left-[17%] lg:top-[2%] lg:w-32 xl:w-40", //โกจิเบอร์รี่
-  "left-[70%] top-0 w-20 sm:w-24 lg:left-[53%] lg:top-0 lg:w-24 xl:w-28", //เห็ด
-  "left-[84%] top-[47%] w-20 sm:w-24 lg:left-[85%] lg:top-[36%] lg:w-28 xl:w-36", //องุ่น
-  "left-[15%] top-[36%] w-20 sm:w-24 lg:left-[10%] lg:top-[40%] lg:w-28 xl:w-32", //ใบบัวบก
-  "left-[18%] top-[70%] w-22 sm:w-28 lg:left-[19%] lg:top-[70%] lg:w-32 xl:w-36", //ปักคี้
-  "left-[84%] top-[76%] w-18 sm:w-22 lg:left-[82%] lg:top-[73%] lg:w-24 xl:w-28", //ชะเอม
+  "left-[20%] top-[3%] w-24 sm:w-28 lg:left-[17%] lg:top-[2%] lg:w-32 xl:w-40",
+  "left-[80%] top-[3%] w-20 sm:w-24 lg:left-[75%] lg:top-[2%] lg:w-24 xl:w-28",
+  "left-[90%] top-[36%] w-20 sm:w-24 lg:left-[85%] lg:top-[36%] lg:w-28 xl:w-36",
+  "left-[8%] top-[36%] w-20 sm:w-24 lg:left-[10%] lg:top-[40%] lg:w-28 xl:w-32",
+  "left-[12%] top-[70%] w-22 sm:w-28 lg:left-[19%] lg:top-[70%] lg:w-32 xl:w-36",
+  "left-[90%] top-[70%] w-18 sm:w-22 lg:left-[82%] lg:top-[73%] lg:w-24 xl:w-28",
 ];
+
+function IngredientCard({
+  index,
+  onClose,
+  modal = false,
+}: {
+  index: number;
+  onClose: () => void;
+  modal?: boolean;
+}) {
+  const ingredient = ingredients[index];
+
+  return (
+    <div className="relative overflow-hidden rounded-3xl border border-[#C6A052]/40 bg-linear-to-br from-white via-white/95 to-sky-50/90 p-6 shadow-xl shadow-sky-900/10 backdrop-blur-xl">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-caption font-semibold tracking-widest text-[#A17A32]">
+          {/* BOTANICAL EXTRACT — 0{index + 1} */}
+          สารสกัดคุณภาพจากธรรมชาติ
+        </p>
+
+        <button
+          type="button"
+          aria-label="ปิดข้อมูลสารสกัด"
+          onClick={onClose}
+          className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-sky-100 hover:text-[#0C2340]"
+        >
+          <X size={20} />
+        </button>
+      </div>
+
+      <div className="mt-4 flex flex-col items-center gap-4 text-center lg:flex-row lg:text-left">
+        <div className="relative aspect-square w-36 shrink-0 lg:w-28 xl:w-36">
+          <Image
+            src={`${imagePath}/${ingredient.image}`}
+            alt=""
+            fill
+            sizes="144px"
+            className="object-contain"
+          />
+        </div>
+
+        <div className="min-w-0">
+          <h3 className="text-h4 font-semibold leading-snug text-[#0C2340]">
+            สารสกัดจาก{ingredient.name}
+          </h3>
+
+          <p className="mt-1 text-caption text-muted">{ingredient.en}</p>
+
+          <div className="mt-3 flex items-baseline justify-center gap-1.5 text-[#A17A32] lg:justify-start">
+            <span className="text-4xl font-semibold leading-none tabular-nums">
+              {ingredient.amount}
+            </span>
+            <span className="text-body font-medium">มก.</span>
+          </div>
+
+          <p className="mt-1 text-caption text-muted">ต่อ 1 แคปซูล</p>
+        </div>
+      </div>
+
+      <div className="my-5 h-px bg-linear-to-r from-transparent via-[#C6A052]/50 to-transparent" />
+
+      <div className="text-left">
+        <p className="text-body font-semibold text-[#0C2340]">
+          คุณสมบัติของสารสกัด
+        </p>
+
+        <ul className="mt-3 space-y-2">
+          {ingredient.description.map((item) => (
+            <li
+              key={item}
+              className="flex items-start gap-3 text-body leading-relaxed text-muted"
+            >
+              <span
+                aria-hidden="true"
+                className="mt-2.5 size-1.5 shrink-0 rounded-full bg-[#C6A052]"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {modal && (
+        <button
+          type="button"
+          onClick={onClose}
+          className="mt-6 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1B5186] px-5 py-3 text-caption font-semibold text-white transition-colors hover:bg-[#3975A8]"
+        >
+          <ArrowLeft size={18} aria-hidden="true" />
+          กลับไปสำรวจสารสกัด
+        </button>
+      )}
+    </div>
+  );
+}
 
 export default function EternaIngredients() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIngredient, setActiveIngredient] = useState<number | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || !modalOpen) return;
+
+    dialog.showModal();
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [modalOpen]);
 
   function toggleBottle() {
     setIsOpen((previous) => !previous);
+    setActiveIngredient(null);
+    setModalOpen(false);
+  }
+
+  function selectIngredient(index: number) {
+    setActiveIngredient(index);
+    setModalOpen(true);
+  }
+
+  function closeIngredient() {
+    setModalOpen(false);
     setActiveIngredient(null);
   }
 
@@ -88,45 +234,26 @@ export default function EternaIngredients() {
             สำรวจสารสกัดธรรมชาติ 6 ชนิด ในทุกแคปซูล
           </p>
         </div>
-
         {/* Interactive Stage */}
         <div
           id="eterna-ingredient-stage"
           className="relative isolate mx-auto h-112 w-full max-w-xl sm:h-128 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-160 lg:max-w-none"
         >
-          {/* Ambient Light */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-8 rounded-full bg-sky-100/70 blur-3xl"
           />
 
           {/* Bottle */}
-          <div className="absolute bottom-4 left-1/2 z-20 w-48 -translate-x-1/2 sm:w-64 lg:w-88">
-            <div className="relative aspect-3/4">
+          <div className="absolute bottom-10 left-1/2 z-20 w-40 -translate-x-1/2 sm:w-52 lg:bottom-4 lg:w-60">
+            <div className="relative aspect-[25/48]">
               <Image
-                src={`${imagePath}/bottle.png`}
-                alt="ขวดผลิตภัณฑ์ ETERNA"
+                src={`${imagePath}/bottle-gold.png`}
+                alt="ผลิตภัณฑ์ ETERNA"
                 fill
-                sizes="(min-width: 1024px) 352px, (min-width: 640px) 256px, 192px"
+                sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 160px"
                 className="object-contain"
               />
-
-              {/* Bottle Cap */}
-              <div
-                className={`pointer-events-none absolute top-[2%] z-30 aspect-2/1 w-[76%] -translate-x-1/2 transition-[left,translate,rotate] duration-1000 ease-in-out motion-reduce:transition-none ${
-                  isOpen
-                    ? "left-[105%] -translate-y-12 rotate-25 lg:left-[120%] lg:-translate-y-28"
-                    : "left-1/2 translate-y-0 rotate-0"
-                }`}
-              >
-                <Image
-                  src={`${imagePath}/bottle-cap.png`}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 268px, 195px"
-                  className="object-contain"
-                />
-              </div>
             </div>
           </div>
 
@@ -141,90 +268,35 @@ export default function EternaIngredients() {
                 className={`absolute z-30 -translate-x-1/2 transition-[top,left,opacity,scale] duration-1000 ease-out motion-reduce:transition-none ${
                   isOpen
                     ? `${ingredientPositions[index]} scale-100 opacity-100 delay-300`
-                    : "pointer-events-none left-1/2 top-[48%] w-24 scale-0 opacity-0"
+                    : "pointer-events-none left-1/2 top-1/2 w-24 scale-0 opacity-0"
                 }`}
               >
                 <button
                   type="button"
-                  aria-label={`${ingredient.name} ${ingredient.amount} มิลลิกรัม`}
+                  aria-label={`ดูข้อมูลสารสกัด${ingredient.name}`}
                   aria-pressed={isActive}
-                  onClick={() =>
-                    setActiveIngredient((previous) =>
-                      previous === index ? null : index,
-                    )
-                  }
-                  className={`group relative isolate block aspect-square w-full cursor-pointer rounded-full outline-none transition-transform duration-500 ease-out focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-4 motion-reduce:transition-none ${
-                    isActive ? "scale-110" : "lg:hover:scale-110"
+                  onClick={() => selectIngredient(index)}
+                  className={`relative block aspect-square w-full cursor-pointer rounded-full outline-none transition-transform duration-500 ease-out focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-4 motion-reduce:transition-none ${
+                    isActive
+                      ? "scale-110 ring-2 ring-[#C6A052]/70 ring-offset-2 ring-offset-sky-50"
+                      : "lg:hover:scale-110"
                   }`}
                 >
-                  {/* Original Ingredient */}
                   <Image
                     src={`${imagePath}/${ingredient.image}`}
                     alt=""
                     fill
                     sizes="(min-width: 1280px) 160px, (min-width: 1024px) 128px, (min-width: 640px) 112px, 96px"
-                    className={`object-contain transition-[opacity,scale] duration-500 ease-out motion-reduce:transition-none ${
-                      isActive
-                        ? "scale-90 opacity-0"
-                        : "scale-100 opacity-100 lg:group-hover:scale-90 lg:group-hover:opacity-0"
-                    }`}
+                    className="object-contain"
                   />
-
-                  {/* Crystal Glass */}
-                  <div
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-[6%] rounded-full transition-[opacity,scale] duration-500 ease-out motion-reduce:transition-none ${
-                      isActive
-                        ? "scale-100 opacity-100"
-                        : "scale-90 opacity-0 lg:group-hover:scale-100 lg:group-hover:opacity-100"
-                    }`}
-                  >
-                    {/* Glass Surface */}
-                    <div
-                      className="absolute inset-0 rounded-full border border-sky-200/80 bg-white/10 backdrop-blur-sm"
-                      style={{
-                        background:
-                          "radial-gradient(circle at 35% 25%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.02) 50%, rgba(147,197,253,0.15) 75%, rgba(125,177,219,0.45) 92%, rgba(255,255,255,0.9) 100%)",
-                        boxShadow:
-                          "inset 2px 3px 6px rgba(255,255,255,0.95), inset -3px -4px 8px rgba(100,160,210,0.3), 0 8px 24px rgba(125,177,219,0.2)",
-                      }}
-                    />
-
-                    {/* Crystal Rim */}
-                    <div
-                      className="absolute inset-1 rounded-full border border-white/80"
-                      style={{
-                        boxShadow:
-                          "inset 0 0 5px rgba(255,255,255,0.8), 0 0 4px rgba(198,160,82,0.2)",
-                      }}
-                    />
-
-                    {/* Upper Reflection */}
-                    <span className="absolute left-[15%] top-[10%] h-[12%] w-[40%] -rotate-35 rounded-full bg-white/90 blur-[2px]" />
-
-                    {/* Lower Reflection */}
-                    <span className="absolute bottom-[10%] right-[15%] h-[7%] w-[28%] -rotate-35 rounded-full bg-white/80 blur-[1px]" />
-
-                    {/* Ingredient Amount */}
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-[#0C2340]">
-                      <span className="text-2xl font-bold leading-none tracking-tight tabular-nums lg:text-3xl xl:text-4xl">
-                        {ingredient.amount}
-                      </span>
-
-                      <span className="mt-1 text-caption font-semibold text-[#1B5186] lg:text-body">
-                        มก.
-                      </span>
-                    </div>
-                  </div>
                 </button>
 
-                {/* Ingredient Name */}
                 <div className="relative left-1/2 mt-2 w-24 -translate-x-1/2 text-center lg:w-36 xl:w-40">
                   <p className="text-caption font-semibold leading-snug text-[#0C2340] lg:text-body">
                     {ingredient.name}
                   </p>
 
-                  <p className="mt-1 hidden text-caption leading-snug text-muted lg:block">
+                  <p className="mt-1 hidden whitespace-nowrap text-caption leading-snug text-muted lg:block">
                     {ingredient.en}
                   </p>
                 </div>
@@ -232,8 +304,7 @@ export default function EternaIngredients() {
             );
           })}
         </div>
-
-        {/* Controls */}
+        {/* Controls & Desktop Details */}
         <div className="relative z-30 text-center lg:col-start-1 lg:row-start-2 lg:self-start lg:text-left">
           <Button
             href="#ingredients"
@@ -250,17 +321,41 @@ export default function EternaIngredients() {
                 เริ่มใหม่
               </span>
             ) : (
-              "เปิดขวดเพื่อสำรวจ"
+              "สำรวจสารสกัด"
             )}
           </Button>
 
           <p aria-live="polite" className="mt-4 text-caption text-muted">
             {isOpen
-              ? "เลือกสมุนไพรเพื่อดูปริมาณใน 1 แคปซูล"
+              ? "เลือกสารสกัดเพื่อดูข้อมูลเพิ่มเติม"
               : "ค้นพบส่วนประกอบภายใน ETERNA"}
           </p>
         </div>
       </div>
+
+      {/* Mobile Modal */}
+      <dialog
+        ref={dialogRef}
+        aria-label="ข้อมูลสารสกัด ETERNA"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeIngredient();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            closeIngredient();
+          }
+        }}
+        className="fixed inset-0 m-auto max-h-[calc(100dvh-40px)] w-[calc(100%-40px)] max-w-md overflow-y-auto rounded-3xl bg-transparent p-0 backdrop:bg-[#0C2340]/35 backdrop:backdrop-blur-sm lg:max-w-lg"
+      >
+        {modalOpen && activeIngredient !== null && (
+          <IngredientCard
+            index={activeIngredient}
+            onClose={closeIngredient}
+            modal
+          />
+        )}
+      </dialog>
     </section>
   );
 }

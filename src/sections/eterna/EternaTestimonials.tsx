@@ -2,109 +2,126 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { Quote, UserRound } from "lucide-react";
+import { Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import SwipeHint from "@/components/SwipeHint";
 
-type Testimonial = {
-  name: string;
-  quote: string;
-  image?: string;
-};
+const imagePath = "/images/eterna/testimonials";
 
-const testimonials: Testimonial[] = [];
+const testimonials = [
+  {
+    name: "อัจจนา หอมละออ",
+    image: "user1.png",
+    quote:
+      "ก่อนหน้านี้พี่นอนหลับยากค่ะ บางคืนตีหนึ่งตีสองก็ยังไม่หลับ ช่วงที่ลองทาน ETERNA พี่สังเกตว่าตัวเองหลับเร็วขึ้น บางคืนก็หลับได้ตั้งแต่หัวค่ำ พอเห็นความเปลี่ยนแปลงกับตัวเอง พี่เลยส่งให้คนใกล้ตัวลองด้วยค่ะ",
+  },
+  {
+    name: "Jeong Uk Lee (จองอุก อี)",
+    image: "user2.png",
+    quote:
+      "ยิ่งโตขึ้น ผมยิ่งรู้สึกว่าการดูแลสุขภาพสำคัญขึ้นเรื่อย ๆ ที่ชอบตัวนี้เพราะทานง่าย ไม่ยุ่งยาก อยากแข็งแรงและใช้ชีวิตได้เต็มที่ แม้อายุจะมากขึ้นครับ",
+  },
+  {
+    name: "ฮวัง บยองยูล K.M.D.",
+    image: "user3.png",
+    quote:
+      "ผมพัฒนา ETERNA จากสารสกัดธรรมชาติ 5 ชนิด ตั้งใจให้เป็นสูตรสำหรับดูแลสุขภาพในระยะยาว ทั้งเรื่องความอ่อนล้า ระบบภูมิคุ้มกัน และการดูแลในระดับเซลล์ครับ",
+  },
+  {
+    name: "พล.ท.ปริญญา ฉายดิลก",
+    image: "user4.png",
+    quote:
+      "ผมเกษียณจากราชการมา 6 ปี ทาน ETERNA ทุกคืนก่อนนอน ตื่นมารู้สึกสดชื่น ยังไปประชุมสภาและออกรอบกอล์ฟได้อาทิตย์ละ 3 วันสบายๆ ครับ",
+  },
+];
+
+const arrowClass =
+  "flex size-10 items-center justify-center rounded-full border border-[#B8CEE3] bg-white text-[#1B5186] shadow-sm transition-colors hover:bg-[#1B5186] hover:text-white";
 
 export default function EternaTestimonials() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const isPreview = testimonials.length === 0;
 
-  if (isPreview && process.env.NODE_ENV === "production") return null;
+  const scroll = (direction: number) => {
+    const track = trackRef.current;
+    const card = track?.firstElementChild;
 
-  const items = isPreview
-    ? Array.from({ length: 3 }, () => null)
-    : testimonials;
+    if (!track || !card) return;
+
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+
+    track.scrollBy({
+      left: direction * (card.getBoundingClientRect().width + gap),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  };
 
   return (
     <section
       id="testimonials"
       aria-labelledby="eterna-testimonials-heading"
-      className="relative overflow-hidden bg-white bg-[url('/images/eterna/testimonials-mobile.png')] bg-cover bg-center bg-no-repeat px-5 py-16 sm:px-8 lg:bg-[url('/images/eterna/testimonials-desktop.png')] lg:px-14 lg:py-24 xl:px-24"
+      className="relative overflow-hidden bg-white px-5 py-10 sm:px-8 lg:px-14 lg:py-8 xl:px-24"
     >
       <div className="mx-auto max-w-7xl">
+        {/* Heading */}
         <div className="text-center">
-          <p className="text-caption font-semibold tracking-[0.2em] text-brand">
+          <p className="text-caption font-semibold tracking-[0.2em] text-[#1B5186]">
             REAL EXPERIENCES
           </p>
 
           <h2
             id="eterna-testimonials-heading"
-            className="mt-2 text-h2 font-bold leading-tight text-brand lg:text-h2-desktop"
+            className="mt-2 text-h2 font-bold leading-tight text-[#1B5186] lg:text-h2-desktop"
           >
             ประสบการณ์จากผู้ใช้ ETERNA
           </h2>
 
-          <p className="mt-3 text-body text-muted lg:text-lead">
+          <p className="mt-2 text-body text-muted lg:text-lead">
             เสียงตอบรับจากผู้ที่เลือกดูแลสุขภาพด้วย ETERNA
           </p>
         </div>
 
-        <div className="relative mt-10">
+        {/* Testimonials Carousel */}
+        <div className="relative mt-6">
           <div
             ref={trackRef}
             role="region"
             aria-label="ประสบการณ์จากผู้ใช้ ETERNA"
             tabIndex={0}
-            className="grid snap-x snap-mandatory auto-cols-[100%] grid-flow-col gap-5 overflow-x-auto overscroll-x-contain pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:auto-cols-[calc((100%-1.25rem)/2)] lg:auto-cols-[calc((100%-2.5rem)/3)]"
+            className="grid snap-x snap-mandatory auto-cols-[100%] grid-flow-col gap-5 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:auto-cols-[calc((100%-1.25rem)/2)] lg:auto-cols-[calc((100%-2.5rem)/3)]"
           >
-            {items.map((item, index) => (
+            {testimonials.map(({ name, image, quote }) => (
               <article
-                key={index}
-                className="flex min-h-64 snap-start flex-col rounded-3xl border border-outline bg-white p-6 shadow-sm lg:p-8"
+                key={name}
+                className="flex snap-start flex-col overflow-hidden rounded-3xl border border-[#B8CEE3] bg-white shadow-sm"
               >
-                <Quote
-                  className="size-10 fill-brand-accent text-brand-accent"
-                  aria-hidden="true"
-                />
+                {/* Portrait */}
+                <div className="relative h-56 overflow-hidden bg-linear-to-b from-white to-[#D5E5F5] lg:h-52">
+                  <Image
+                    src={`${imagePath}/${image}`}
+                    alt={name}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-contain object-bottom"
+                  />
+                </div>
 
-                {item ? (
-                  <blockquote className="mt-5 flex-1 text-body leading-[1.9] text-ink">
-                    {item.quote}
+                {/* Testimonial Content */}
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-lead font-semibold leading-snug text-[#1B5186]">
+                    {name}
+                  </h3>
+
+                  <div className="mt-3 h-px bg-[#C6A052]/30" />
+
+                  <Quote
+                    className="mt-3 size-6 fill-[#C6A052] text-[#C6A052]"
+                    aria-hidden="true"
+                  />
+
+                  <blockquote className="mt-2 flex-1 text-body leading-relaxed text-[#0C2340]">
+                    {quote}
                   </blockquote>
-                ) : (
-                  <div className="mt-5 flex-1 space-y-3" aria-hidden="true">
-                    <div className="h-3 rounded-full bg-outline" />
-                    <div className="h-3 w-11/12 rounded-full bg-outline" />
-                    <div className="h-3 w-2/3 rounded-full bg-outline" />
-                  </div>
-                )}
-
-                <div className="mt-6 flex items-center gap-4 border-t border-outline pt-5">
-                  {item?.image ? (
-                    <Image
-                      src={item.image}
-                      alt=""
-                      width={56}
-                      height={56}
-                      className="size-14 rounded-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-brand-accent/20">
-                      <UserRound
-                        className="size-7 text-brand"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  )}
-
-                  {item ? (
-                    <p className="text-body font-semibold text-brand">
-                      {item.name}
-                    </p>
-                  ) : (
-                    <div className="flex-1 space-y-2" aria-hidden="true">
-                      <div className="h-3 w-2/3 rounded-full bg-outline" />
-                      <div className="h-3 w-1/2 rounded-full bg-outline" />
-                    </div>
-                  )}
                 </div>
               </article>
             ))}
@@ -112,16 +129,31 @@ export default function EternaTestimonials() {
 
           <SwipeHint
             trackRef={trackRef}
-            enabled={items.length > 1}
+            enabled={testimonials.length > 1}
             label="เลื่อนดูประสบการณ์ถัดไป"
           />
-        </div>
 
-        {isPreview && (
-          <p className="mt-3 text-center text-caption text-muted">
-            อยู่ระหว่างจัดเตรียมข้อมูลจากผู้ใช้จริง
-          </p>
-        )}
+          {/* Desktop Navigation */}
+          <div className="mt-2 hidden items-center justify-center gap-3 lg:flex">
+            <button
+              type="button"
+              aria-label="ดูประสบการณ์ก่อนหน้า"
+              onClick={() => scroll(-1)}
+              className={arrowClass}
+            >
+              <ChevronLeft className="size-5" />
+            </button>
+
+            <button
+              type="button"
+              aria-label="ดูประสบการณ์ถัดไป"
+              onClick={() => scroll(1)}
+              className={arrowClass}
+            >
+              <ChevronRight className="size-5" />
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

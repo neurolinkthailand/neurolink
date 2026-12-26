@@ -41,7 +41,24 @@ function getPlainText(html: string) {
 function prepareArticleContent(content: string) {
   let headingIndex = 0;
 
-  const html = sanitizeHtml(content, {
+  const hasHtml = /<\/?[a-z][^>]*>/i.test(content);
+
+  const source = hasHtml
+    ? content
+    : content
+        .trim()
+        .split(/\r?\n\s*\r?\n/)
+        .map((paragraph) => {
+          const escaped = paragraph
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+          return `<p>${escaped.replace(/\r?\n/g, "<br>")}</p>`;
+        })
+        .join("");
+
+  const html = sanitizeHtml(source, {
     allowedTags: [
       "p",
       "br",

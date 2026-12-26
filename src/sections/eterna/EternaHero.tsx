@@ -69,10 +69,13 @@ export default function EternaHero() {
           </h2>
 
           <p className="mt-2 text-lead font-medium text-[#A17A32] lg:text-h4-desktop">
-            สารสกัดธรรมชาติ <strong>6</strong> ชนิด
+            ทำความรู้จักสารสกัดธรรมชาติ{" "}
+            <span className="block lg:inline">
+              <strong>6</strong> ชนิดในสูตร ETERNA
+            </span>
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:mt-8 lg:justify-start">
+          <div className="mt-6 flex flex-col items-center gap-3 lg:mt-8 lg:flex-row">
             <Button
               href="#ingredients"
               color="blue"
@@ -87,7 +90,8 @@ export default function EternaHero() {
             </Button>
 
             <Button href="https://lin.ee/ok8xRVw" color="blue">
-              สอบถามข้อมูล
+              ดูช่องทางการสั่งซื้อ
+              {/* link ไปที่ FAQ ข้อ 5 setเปิดข้อมูลไว้เลย */}
             </Button>
           </div>
         </div>

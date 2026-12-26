@@ -39,6 +39,7 @@ function normalizeArticle(article: ApiArticle): InsightRecord {
     coverImage: article.coverImage ?? "",
     imageAlt: article.coverImageAlt ?? article.title,
     category: article.category?.name ?? "General",
+    categorySlug: article.category?.slug ?? "",
     publishedAt: article.publishedAt ?? "",
     status: "published",
     seo: article.seo ?? null,
@@ -104,6 +105,7 @@ function toSummary(article: ApiArticle): Insight {
     coverImage,
     imageAlt,
     category,
+    categorySlug,
     publishedAt,
   } = normalizeArticle(article);
 
@@ -115,10 +117,10 @@ function toSummary(article: ApiArticle): Insight {
     coverImage,
     imageAlt,
     category,
+    categorySlug,
     publishedAt,
   };
 }
-
 export async function getAllInsights(): Promise<Insight[]> {
   const articles = await fetchArticles();
 
