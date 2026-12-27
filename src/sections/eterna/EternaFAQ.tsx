@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Plus, ExternalLink } from "lucide-react";
+import {
+  Plus,
+  ExternalLink,
+  MapPin,
+  Phone,
+  Store,
+  ChevronRight,
+} from "lucide-react";
 
 const faqs = [
   {
@@ -10,31 +17,106 @@ const faqs = [
       "รับประทานวันละ 1 แคปซูลหลังอาหารมื้อใดก็ได้ หนึ่งขวดบรรจุ 30 แคปซูล รับประทานได้ 30 วัน",
   },
   {
-    question: "ใครไม่ควรรับประทาน และมีถั่วเหลืองไหม?",
+    question: "มีใครที่ไม่ควรทาน ETERNA ไหม?",
     answer:
-      "เด็กและสตรีมีครรภ์ไม่ควรรับประทาน ผลิตภัณฑ์มีส่วนประกอบจากถั่วเหลือง",
+      "เด็กและสตรีมีครรภ์ไม่ควรรับประทาน\nข้อมูลสำหรับผู้แพ้อาหาร: ผลิตภัณฑ์มีส่วนประกอบจากถั่วเหลือง",
   },
   {
-    question: "รับประทานร่วมกับยาหรืออาหารเสริมอื่นได้ไหม?",
+    question: "ถ้าทานยาหรืออาหารเสริมอยู่ ทาน ETERNA ด้วยได้ไหม?",
     answer:
-      "หากใช้ยาหรือผลิตภัณฑ์เสริมอาหารอื่นอยู่ ควรนำฉลาก ETERNA ไปปรึกษาแพทย์หรือเภสัชกรก่อนรับประทาน",
+      "ถ้าทานยาหรืออาหารเสริมอื่นอยู่ แนะนำให้นำฉลาก ETERNA ไปปรึกษาแพทย์หรือเภสัชกรก่อนเริ่มทาน",
   },
   {
-    question: "เลข อย. ของ ETERNA คืออะไร?",
-    answer: "เลขสารบบอาหารที่ระบุบนฉลากคือ 71-1-02462-5-0509",
+    question: "ETERNA มีเลข อย. ไหม?",
+    answer: "มี เลขสารบบอาหารที่ระบุบนฉลากคือ 71-1-02462-5-0509",
   },
   {
     question: "สั่งซื้อ ETERNA ได้ที่ไหน?",
-    answer: "สอบถามราคาและสั่งซื้อได้ทาง LINE @Neurolink",
+    answer:
+      "สั่งออนไลน์หรือซื้อที่ร้านได้ เลือกช่องทางสั่งซื้อหรือดูแผนที่ร้านที่มีจำหน่ายด้านล่างได้เลย",
     purchase: true,
+  },
+  {
+    question: "ร้านค้าที่มีจำหน่าย",
+    answer: "",
+    stores: true,
   },
 ];
 
 const onlineChannels = [
   { name: "LINE @Neurolink", href: "https://lin.ee/ok8xRVw" },
-  { name: "Facebook", href: "" },
-  { name: "TikTok", href: "" },
-  { name: "Lazada", href: "" },
+  { name: "Facebook", href: "https://www.facebook.com/share/1Evv9rLuXT/" },
+  { name: "TikTok", href: "https://www.tiktok.com/@eternaherb" },
+  {
+    name: "Lazada",
+    href: "https://s.lazada.co.th/s.Z8iqGC?c=r&t=p-iHk0WUt-s2FDAHY4",
+  },
+];
+
+const storeGroups = [
+  {
+    region: "ภาคกลาง",
+    stores: [
+      {
+        name: "ร้านสบายใจ",
+        location: "สาขาแฟชั่นไอส์แลนด์",
+        phone: "088-022-1813",
+        map: "https://maps.app.goo.gl/35aDCXi1wf6SJpTe8",
+      },
+      {
+        name: "ร้านสบายใจ",
+        location: "สาขาพาราไดซ์ พาร์ค",
+        phone: "088-022-1812",
+        map: "https://maps.app.goo.gl/upghe39dwg4jx9iG7",
+      },
+      {
+        name: "ร้านสบายใจ",
+        location: "สาขาโลตัส บางใหญ่",
+        phone: "",
+        map: "https://maps.app.goo.gl/d26d3E9KrmdaDvd26",
+      },
+      {
+        name: "บีเจพลัสคลินิก",
+        location: "จ.นครนายก",
+        phone: "061-616-1528",
+        map: "https://maps.app.goo.gl/ZrSRUREpqN7R22My9?g_st=ic",
+      },
+    ],
+  },
+  {
+    region: "ภาคเหนือ",
+    stores: [
+      {
+        name: "Urban Green Pharmacy",
+        location: "จ.เชียงใหม่",
+        phone: "062-256-6624",
+        map: "https://maps.app.goo.gl/DUcrw5dwzidXNHhG9",
+      },
+    ],
+  },
+  {
+    region: "ภาคใต้",
+    stores: [
+      {
+        name: "โรงเรียนสอนนวดบ้านตาล ไฮ-เลเวล เวลเนส",
+        location: "จ.ชุมพร",
+        phone: "",
+        map: "",
+      },
+      {
+        name: "วิสาหกิจชุมชนกล้วยบ้านก้อง",
+        location: "จ.ชุมพร",
+        phone: "089-652-1978",
+        map: "https://maps.app.goo.gl/cnUkfYKVXcizYCUi7",
+      },
+      {
+        name: "วิสาหกิจชุมชนโกโก้ระนอง",
+        location: "จ.ระนอง",
+        phone: "085-542-6492",
+        map: "https://maps.app.goo.gl/Dd2xtQZmwLnxJhHd6",
+      },
+    ],
+  },
 ];
 
 export default function EternaFAQ() {
@@ -91,7 +173,7 @@ export default function EternaFAQ() {
         </div>
 
         <div className="mt-10 space-y-3">
-          {faqs.map(({ question, answer, purchase }) => (
+          {faqs.map(({ question, answer, purchase, stores }) => (
             <details
               key={question}
               ref={purchase ? purchaseRef : undefined}
@@ -108,54 +190,96 @@ export default function EternaFAQ() {
               </summary>
 
               <div className="px-5 pb-5 text-body text-[#0C2340] lg:px-6">
-                <p>{answer}</p>
+                {answer && <p className="whitespace-pre-line">{answer}</p>}
 
                 {purchase && (
-                  <div className="mt-6">
-                    <h3 className="text-h4 font-semibold text-[#1B5186]">
-                      สั่งซื้อออนไลน์
-                    </h3>
+                  <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    {onlineChannels.map(({ name, href }) => (
+                      <a
+                        key={name}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 rounded-xl border border-[#B8CEE3] bg-white px-3 py-3 text-center text-caption font-semibold text-[#1B5186] transition-colors hover:border-[#1B5186] hover:bg-[#EAF2FA] lg:text-body"
+                      >
+                        {name}
+                        <ExternalLink
+                          aria-hidden="true"
+                          className="size-4 shrink-0"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                )}
 
-                    <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-                      {onlineChannels.map(({ name, href }) => {
-                        const channelClass =
-                          "flex items-center justify-center gap-2 rounded-xl border border-[#B8CEE3] bg-white px-3 py-3 text-center text-caption font-semibold text-[#1B5186] lg:text-body";
+                {stores && (
+                  <div className="space-y-6">
+                    {storeGroups.map(({ region, stores }) => (
+                      <div key={region}>
+                        <div className="mb-3 flex items-center gap-3">
+                          <h4 className="shrink-0 text-body font-semibold text-[#1B5186]">
+                            {region}
+                          </h4>
 
-                        return href ? (
-                          <a
-                            key={name}
-                            href={href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`${channelClass} transition-colors hover:border-[#1B5186] hover:bg-[#EAF2FA]`}
-                          >
-                            {name}
-                            <ExternalLink
-                              aria-hidden="true"
-                              className="size-4 shrink-0"
-                            />
-                          </a>
-                        ) : (
-                          <span
-                            key={name}
-                            aria-disabled="true"
-                            className={`${channelClass} opacity-50`}
-                          >
-                            {name}
-                          </span>
-                        );
-                      })}
-                    </div>
+                          <div className="h-px flex-1 bg-[#C6A052]/40" />
+                        </div>
 
-                    <div className="my-6 border-t border-[#C6A052]/50" />
+                        <div className="grid gap-3 lg:grid-cols-2">
+                          {stores.map(({ name, location, phone, map }) => (
+                            <div
+                              key={`${name}-${location}`}
+                              className="flex items-center gap-3 rounded-xl border border-[#B8CEE3] bg-white p-3"
+                            >
+                              <div className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-[#EAF2FA] text-[#1B5186]">
+                                <Store aria-hidden="true" className="size-7" />
+                              </div>
 
-                    <h3 className="text-h4 font-semibold text-[#1B5186]">
-                      ร้านค้าที่มีจำหน่าย
-                    </h3>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-body font-semibold leading-snug text-[#1B5186]">
+                                  {name}
+                                </p>
 
-                    <p className="mt-3 text-body text-slate-500">
-                      สอบถามข้อมูลร้านค้าผ่าน LINE @Neurolink
-                    </p>
+                                <p className="mt-1 text-caption text-slate-600">
+                                  {location}
+                                </p>
+
+                                {phone && (
+                                  <a
+                                    href={`tel:${phone.replaceAll("-", "")}`}
+                                    className="mt-1 inline-flex items-center gap-1.5 text-caption text-[#1B5186] hover:underline"
+                                  >
+                                    <Phone
+                                      aria-hidden="true"
+                                      className="size-3.5"
+                                    />
+                                    {phone}
+                                  </a>
+                                )}
+                              </div>
+
+                              {map && (
+                                <a
+                                  href={map}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label={`ดูแผนที่ ${name} ${location}`}
+                                  className="flex shrink-0 items-center gap-1 rounded-lg p-2 text-[#1B5186] transition-colors hover:bg-[#EAF2FA]"
+                                >
+                                  <MapPin
+                                    aria-hidden="true"
+                                    className="size-5"
+                                  />
+                                  <ChevronRight
+                                    aria-hidden="true"
+                                    className="size-4"
+                                  />
+                                </a>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>

@@ -5,7 +5,7 @@ export default function EternaHero() {
   return (
     <section
       aria-labelledby="eterna-heading"
-      className="relative isolate -mt-20 min-h-[max(100svh,218vw)] overflow-hidden bg-white bg-[url('/images/eterna/hero-mobile.png')] bg-cover bg-bottom bg-no-repeat pt-20 lg:min-h-svh lg:bg-[url('/images/eterna/hero-desktop.png')] lg:bg-center"
+      className="relative isolate -mt-20 min-h-svh overflow-hidden bg-white bg-[url('/images/eterna/hero-mobile.png')] bg-cover bg-bottom bg-no-repeat pt-20 lg:min-h-svh lg:bg-[url('/images/eterna/hero-desktop.png')] lg:bg-center"
     >
       <div
         aria-hidden="true"
@@ -26,7 +26,7 @@ export default function EternaHero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-white to-transparent lg:h-20"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-10 text-center sm:px-8 lg:flex lg:min-h-[calc(100svh-80px)] lg:max-w-[1440px] lg:items-center lg:px-14 lg:py-2 lg:text-left xl:px-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-6 sm:pt-10 text-center sm:px-8 lg:flex lg:min-h-[calc(100svh-80px)] lg:max-w-[1440px] lg:items-center lg:px-14 lg:py-2 lg:text-left xl:px-24">
         <div className="solutions-hero-content mx-auto max-w-[580px] lg:mx-0 lg:-translate-y-10">
           <div className="relative inline-block pb-4">
             <p className="text-caption font-semibold tracking-[0.28em] text-brand lg:text-body">
@@ -75,7 +75,7 @@ export default function EternaHero() {
             </span>
           </p>
 
-          <div className="mt-6 flex flex-col items-center gap-3 lg:mt-8 lg:flex-row">
+          <div className="mt-4 flex flex-col items-center gap-3 lg:mt-8 lg:flex-row">
             <Button
               href="#ingredients"
               color="blue"
