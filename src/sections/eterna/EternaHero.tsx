@@ -5,7 +5,7 @@ export default function EternaHero() {
   return (
     <section
       aria-labelledby="eterna-heading"
-      className="relative isolate -mt-20 min-h-svh overflow-hidden bg-white bg-[url('/images/eterna/hero-mobile.png')] bg-cover bg-bottom bg-no-repeat pt-20 lg:min-h-svh lg:bg-[url('/images/eterna/hero-desktop.png')] lg:bg-center"
+      className="relative isolate -mt-20 min-h-[max(100svh,235vw)] overflow-hidden bg-white bg-[url('/images/eterna/hero-mobile.png')] bg-cover bg-bottom bg-no-repeat pt-20 lg:min-h-svh lg:bg-[url('/images/eterna/hero-desktop.png')] lg:bg-center"
     >
       <div
         aria-hidden="true"

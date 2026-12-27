@@ -118,14 +118,14 @@ function IngredientCard({
         </div>
 
         <div className="min-w-0">
-          <h3 className="text-h4 font-semibold leading-snug text-[#0C2340]">
+          <h3 className="text-h4 font-semibold leading-snug text-[#0C2340] lg:text-h4-desktop">
             สารสกัดจาก{ingredient.name}
           </h3>
 
           <p className="mt-1 text-caption text-muted">{ingredient.en}</p>
 
           <div className="mt-3 flex items-baseline justify-center gap-1.5 text-[#A17A32] lg:justify-start">
-            <span className="text-4xl font-semibold leading-none tabular-nums">
+            <span className="text-h2 font-semibold leading-none tabular-nums lg:text-h2-desktop">
               {ingredient.amount}
             </span>
             <span className="text-body font-medium">มก.</span>
@@ -146,7 +146,7 @@ function IngredientCard({
           {ingredient.description.map((item) => (
             <li
               key={item}
-              className="flex items-start gap-3 text-body leading-relaxed text-muted"
+              className="flex items-start gap-3 text-body leading-relaxed text-muted lg:text-lead"
             >
               <span
                 aria-hidden="true"
@@ -162,7 +162,7 @@ function IngredientCard({
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1B5186] px-5 py-3 text-caption font-semibold text-white transition-colors hover:bg-[#3975A8]"
+          className="mt-6 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1B5186] px-5 py-3 text-body font-semibold text-white transition-colors hover:bg-[#3975A8]"
         >
           <ArrowLeft size={18} aria-hidden="true" />
           กลับไปสำรวจสารสกัด
@@ -230,7 +230,7 @@ export default function EternaIngredients() {
             ส่วนประกอบของ ETERNA
           </h2>
 
-          <p className="mt-4 text-body leading-relaxed text-muted">
+          <p className="mt-4 text-body leading-relaxed text-muted lg:text-lead">
             สำรวจสารสกัดธรรมชาติ 6 ชนิด ในทุกแคปซูล
           </p>
         </div>
@@ -292,7 +292,7 @@ export default function EternaIngredients() {
                 </button>
 
                 <div className="relative left-1/2 mt-2 w-24 -translate-x-1/2 text-center lg:w-36 xl:w-40">
-                  <p className="text-caption font-semibold leading-snug text-[#0C2340] lg:text-body">
+                  <p className="text-body font-semibold leading-snug text-[#0C2340] lg:text-lead">
                     {ingredient.name}
                   </p>
 

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 export default function EternaStory() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -47,7 +47,7 @@ export default function EternaStory() {
       ref={sectionRef}
       id="story"
       aria-labelledby="eterna-story-heading"
-      className="relative isolate min-h-[calc(100svh-80px)] overflow-hidden bg-white bg-[url('/images/eterna/story-mobile.png')] bg-cover bg-top bg-no-repeat px-5 pb-12 pt-4 sm:px-8 lg:flex lg:min-h-[56.25vw] lg:items-center lg:bg-[url('/images/eterna/story-desktop.png')] lg:bg-[length:100%_auto] lg:bg-bottom lg:px-14 lg:py-10 xl:min-h-[calc(100svh-80px)] xl:px-24"
+      className="relative isolate  min-h-[calc(100svh-80px)] overflow-hidden bg-white bg-[url('/images/eterna/story-mobile.png')] bg-[length:100%_auto] bg-top bg-no-repeat px-5 pb-12 pt-4 sm:px-8 lg:flex lg:min-h-[56.25vw] lg:items-center lg:bg-[url('/images/eterna/story-desktop.png')] lg:bg-bottom lg:px-14 lg:py-10 xl:min-h-[calc(100svh-80px)] xl:px-24"
     >
       <div
         aria-hidden="true"
